@@ -1,0 +1,647 @@
+/* ============================================
+   TEMPLATE D: MINIMALISTE
+   Ultra-minimal Japanese-inspired design
+   ============================================ */
+
+:root {
+    --primary: #C47B2B;
+    --primary-dark: #A36520;
+    --primary-light: #F5E6D0;
+    --accent: #8B2E1A;
+    --bg: #FAF6F0;
+    --surface: #FFFFFF;
+    --text: #2C1810;
+    --text-secondary: #6B4226;
+    --text-light: #9A7B5D;
+    --border: #E8D5BC;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background-color: var(--surface);
+    line-height: 1.6;
+}
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary);
+    color: var(--surface);
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 0 0 4px 0;
+    z-index: 10000;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+
+.navbar {
+    background: transparent;
+    padding: 2rem 2rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+    background: var(--surface);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 1px;
+}
+
+.navbar.scrolled .nav-logo {
+    color: var(--primary);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 3rem;
+}
+
+.nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.hero {
+    padding-top: 200px;
+    padding-bottom: 120px;
+    background: var(--surface);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--primary);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4rem;
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+.hero-image {
+    width: 80%;
+    max-width: 800px;
+    height: auto;
+    object-fit: cover;
+    aspect-ratio: 16 / 9;
+}
+
+/* ============================================
+   ABOUT SECTION
+   ============================================ */
+
+.about {
+    padding-block: 120px;
+    background: var(--surface);
+}
+
+.about-content {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.about h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--text);
+    margin-bottom: 3rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.about-text {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--text-secondary);
+    margin-bottom: 4rem;
+}
+
+.about-break-image {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    height: 400px;
+    object-fit: cover;
+    margin-bottom: 4rem;
+    display: block;
+}
+
+/* ============================================
+   NOTRE CUISINE
+   ============================================ */
+
+.notre-cuisine {
+    padding-block: 120px;
+    background: var(--surface);
+}
+
+.notre-cuisine h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 6rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.cuisine-block {
+    width: 100%;
+    margin-bottom: 6rem;
+}
+
+.cuisine-image {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+.cuisine-text-block {
+    max-width: 640px;
+    margin: 6rem auto 0;
+    padding: 0 2rem;
+}
+
+.cuisine-text-block h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.cuisine-text-block p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   HORAIRES
+   ============================================ */
+
+.horaires {
+    padding-block: 120px;
+    background: var(--surface);
+    text-align: center;
+}
+
+.horaires h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--text);
+    margin-bottom: 3rem;
+    font-weight: 700;
+}
+
+.horaires-list {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.horaire-row {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 1rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+.horaire-row:last-child {
+    border-bottom: none;
+}
+
+.horaire-day {
+    font-weight: 500;
+    color: var(--text);
+}
+
+.horaire-time {
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   LOCALISATION
+   ============================================ */
+
+.localisation {
+    padding-block: 120px;
+    background: var(--bg);
+}
+
+.localisation h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 3rem;
+    font-weight: 700;
+}
+
+.map-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ============================================
+   CONTACT
+   ============================================ */
+
+.contact {
+    padding-block: 120px;
+    background: var(--surface);
+}
+
+.contact h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 3rem;
+    font-weight: 700;
+}
+
+.contact-intro {
+    text-align: center;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.contact-phone {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 3rem;
+}
+
+.contact-divider {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+.contact-text {
+    text-align: center;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+.contact-form {
+    max-width: 640px;
+    margin: 0 auto 3rem;
+    padding: 0 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.3s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: var(--text-light);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--primary);
+    color: var(--surface);
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.3s ease;
+}
+
+.btn-submit:hover {
+    background: var(--primary-dark);
+}
+
+.contact-info {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.contact-info p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0.5rem 0;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+    background: var(--text);
+    color: var(--text-light);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    padding-block: 120px;
+}
+
+.footer p {
+    max-width: 1200px;
+    margin: 0 auto;
+    letter-spacing: 0.5px;
+}
+
+.footer a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: var(--primary-light);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .hero-title {
+        font-size: clamp(2.5rem, 7vw, 4rem);
+    }
+
+    .nav-links {
+        gap: 2rem;
+    }
+
+    .about h2,
+    .notre-cuisine h2,
+    .contact h2,
+    .localisation h2,
+    .horaires h2 {
+        font-size: clamp(2rem, 5vw, 2.8rem);
+    }
+
+    .cuisine-image {
+        height: 400px;
+    }
+
+    .about-break-image {
+        height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1.5rem 1rem;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .nav-logo {
+        font-size: 1.2rem;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .hero {
+        padding-top: 150px;
+        padding-bottom: 80px;
+    }
+
+    .hero-title {
+        margin-bottom: 2rem;
+        font-size: clamp(2rem, 6vw, 3rem);
+    }
+
+    .hero-image {
+        width: 90%;
+    }
+
+    .about,
+    .notre-cuisine,
+    .horaires,
+    .localisation,
+    .contact {
+        padding-block: 80px;
+    }
+
+    .about-content,
+    .contact-form,
+    .contact-info {
+        padding: 0 1.5rem;
+    }
+
+    .about-break-image,
+    .cuisine-image {
+        height: 300px;
+    }
+
+    .cuisine-text-block {
+        padding: 0 1.5rem;
+    }
+
+    .footer {
+        padding-block: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 1rem;
+    }
+
+    .nav-logo {
+        font-size: 1rem;
+    }
+
+    .nav-links {
+        gap: 0.5rem;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    .hero {
+        padding-top: 120px;
+        padding-bottom: 60px;
+    }
+
+    .hero-title {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .about,
+    .notre-cuisine,
+    .horaires,
+    .localisation,
+    .contact {
+        padding-block: 60px;
+    }
+
+    .about-content,
+    .contact-form,
+    .contact-info,
+    .cuisine-text-block {
+        padding: 0 1rem;
+    }
+
+    .about-text {
+        margin-bottom: 2rem;
+    }
+
+    .about-break-image {
+        height: 250px;
+        margin-bottom: 2rem;
+    }
+
+    .cuisine-image {
+        height: 250px;
+    }
+
+    .cuisine-block {
+        margin-bottom: 4rem;
+    }
+
+    .cuisine-text-block {
+        margin: 4rem auto 0;
+    }
+
+    .contact-phone {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        padding: 0.8rem;
+        font-size: 16px;
+    }
+
+    .btn-submit {
+        padding: 0.8rem;
+    }
+
+    .contact-info p {
+        font-size: 0.85rem;
+    }
+
+    .footer {
+        padding-block: 60px;
+    }
+
+    .footer p {
+        font-size: 0.75rem;
+    }
+}
